@@ -26,6 +26,12 @@ export function printCityList(cities: City[]): void {
   stdout.write(`\n${renderCityList(cities)}\n`);
 }
 
+export function printFarewell(): Promise<void> {
+  return new Promise((resolve) => {
+    stdout.write(`\n  ${green("¡Hasta luego!")}\n`, () => resolve());
+  });
+}
+
 function renderWeather(city: City, temperature: number, unit: Unit): string {
   return [
     MENU_BAR,

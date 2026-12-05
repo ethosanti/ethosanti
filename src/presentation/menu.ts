@@ -13,7 +13,7 @@ import { MENU_BAR, MENU_TITLE, MENU_WIDTH } from "../utils/constants.ts";
 import { unitLabel } from "../utils/format.ts";
 import { createPrompt } from "./input.ts";
 import type { Prompt } from "./input.ts";
-import { printWarning } from "./output.ts";
+import { printFarewell, printWarning } from "./output.ts";
 
 function center(text: string): string {
   const padding = Math.max(0, Math.floor((MENU_WIDTH - text.length) / 2));
@@ -97,7 +97,7 @@ export async function runMenu(): Promise<void> {
       const selected = await prompt.ask("  Selecciona una opción: ");
 
       if (selected === null) {
-        return;
+        break;
       }
 
       const option = options.find((candidate) => candidate.key === selected);
@@ -112,4 +112,7 @@ export async function runMenu(): Promise<void> {
   } finally {
     prompt.close();
   }
+
+  await printFarewell();
+  process.exit(0);
 }
