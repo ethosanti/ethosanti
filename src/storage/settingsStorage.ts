@@ -1,24 +1,9 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { homedir } from "node:os";
-import { join } from "node:path";
-import type { City, Settings } from "./types.ts";
+import type { City } from "../types/City.ts";
+import type { Settings } from "../types/Settings.ts";
+import { readConfig, writeConfig } from "./config.ts";
 
 function defaultSettings(): Settings {
   return { unit: "celsius", defaultCity: null, cities: [] };
-}
-
-function configDir(): string {
-  if (process.platform === "win32") {
-    const appData = Bun.env.APPDATA ?? join(homedir(), "AppData", "Roaming");
-    return join(appData, "weather-cli");
-  }
-
-  const configHome = Bun.env.XDG_CONFIG_HOME ?? join(homedir(), ".config");
-  return join(configHome, "weather-cli");
-}
-
-function configPath(): string {
-  return join(configDir(), "config.json");
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -48,15 +33,9 @@ function normalize(value: unknown): Settings {
 }
 
 export async function loadSettings(): Promise<Settings> {
-  try {
-    const raw = await readFile(configPath(), "utf8");
-    return normalize(JSON.parse(raw));
-  } catch {
-    return defaultSettings();
-  }
+  return normalize(await readConfig());
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {
-  await mkdir(configDir(), { recursive: true });
-  await writeFile(configPath(), `${JSON.stringify(settings, null, 2)}\n`, "utf8");
+  await writeConfig(settings);
 }

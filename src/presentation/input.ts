@@ -21,3 +21,11 @@ export function createPrompt(): Prompt {
     },
   };
 }
+
+export function parseIndex(input: string, length: number): number | null {
+  const value = Number(input);
+  if (!Number.isInteger(value) || value < 1 || value > length) {
+    return null;
+  }
+  return value - 1;
+}

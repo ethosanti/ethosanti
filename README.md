@@ -41,6 +41,7 @@ Esta es la apariencia que deseamos crear
   3. Buscar y agregar ciudad
   4. Eliminar ciudad
   5. Establecer ciudad default
+  6. Listar ciudades
   8. Ajustes (°C)
   9. Salir
 ════════════════════════════════════════
@@ -57,13 +58,13 @@ bun install
 To run:
 
 ```bash
-bun run index.ts
+bun run src/index.ts
 ```
 
 To type check:
 
 ```bash
-bun check
+bun run typecheck
 ```
 
 This project was created using `bun init` in bun v1.4.3. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
