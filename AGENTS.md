@@ -6,9 +6,10 @@ CLI de clima en Bun + OpenMeteo. Estado actual: funcional, con menú interactivo
 
 - `bun install` — dependencias vía `bun.lock` (no usar npm/pnpm ni generar otro lockfile).
 - `bun run src/index.ts` (o `bun run start`, `bun run dev` con watch) — ejecutar la CLI.
-- `bun run build` — binario `weather.exe` en la raíz (Bun agrega `.exe` en Windows).
-- `bun run typecheck` — equivale a `bun check`; es la única verificación configurada.
-- `bun test` — falla hoy con `0 test files matching ...`. No hay tests ni runner configurado.
+- `bun run build` — ejecuta `bun test` primero; solo genera `weather.exe` si la suite pasa (Bun agrega `.exe` en Windows).
+- `bun run typecheck` — equivale a `bun check`; es la única verificación de tipos configurada.
+- `bun test` — suite completa en `test/`, sin red externa ni escritura en la configuración real.
+- `bun run test:coverage` — suite con reporte de cobertura.
 - Sin linter, formatter ni CI: no agregar configs de herramientas sin pedirlo.
 
 ## Estructura
@@ -28,6 +29,15 @@ CLI de clima en Bun + OpenMeteo. Estado actual: funcional, con menú interactivo
 - `src/utils/format.ts` — formateo de ciudad y temperatura.
 - `src/utils/constants.ts` — URLs, timeout, medidas del menú y rutas de config.
 - `src/utils/colors.ts` — códigos ANSI y detección de soporte (TTY, `NO_COLOR`, `FORCE_COLOR`).
+- `test/` — espeja `src/`; usa `bun:test`, helpers en `test/helpers/` y mocks de `fetch`/stdout/config temporal.
+
+## Testing
+
+- `bun test` descubre `test/**/*.test.ts`; no hay runner adicional ni dependencias nuevas.
+- La red se mockea con `globalThis.fetch`; nunca se llama a OpenMeteo.
+- La persistencia usa un directorio temporal vía `APPDATA`/`XDG_CONFIG_HOME` y se limpia tras cada test.
+- `test/presentation/menu.test.ts` levanta la CLI real con `Bun.spawn` y stdin por pipe.
+- Los tests de `colors` corren en subprocesos porque el módulo calcula el soporte al importarse.
 
 ## Convenciones
 
@@ -66,4 +76,4 @@ Requiere red en runtime. No hay variables de entorno ni secretos que configurar.
 
 ## Pendiente
 
-Nada bloqueante: el binario ya se genera con `bun run build`. Sin tests ni CI.
+Nada bloqueante: el binario se genera con `bun run build` solo si pasan los tests. Sin CI.

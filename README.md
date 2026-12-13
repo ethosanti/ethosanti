@@ -67,4 +67,12 @@ To type check:
 bun run typecheck
 ```
 
+To run the tests:
+
+```bash
+bun test
+```
+
+`bun run build` ejecuta la suite completa antes de compilar; si un test falla, no se genera el binario.
+
 This project was created using `bun init` in bun v1.4.3. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.

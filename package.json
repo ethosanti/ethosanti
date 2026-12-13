@@ -5,9 +5,11 @@
   "private": true,
   "scripts": {
     "typecheck": "bun check",
+    "test": "bun test",
+    "test:coverage": "bun test --coverage",
     "start": "bun run src/index.ts",
     "dev": "bun run --watch src/index.ts",
-    "build": "bun build src/index.ts --compile --outfile weather"
+    "build": "bun test && bun build src/index.ts --compile --outfile weather"
   },
   "devDependencies": {
     "@types/bun": "latest"
