@@ -10,7 +10,8 @@ CLI de clima en Bun + OpenMeteo. Estado actual: funcional, con menú interactivo
 - `bun run typecheck` — equivale a `bun check`; es la única verificación de tipos configurada.
 - `bun test` — suite completa en `test/`, sin red externa ni escritura en la configuración real.
 - `bun run test:coverage` — suite con reporte de cobertura.
-- Sin linter, formatter ni CI: no agregar configs de herramientas sin pedirlo.
+- Sin linter ni formatter: no agregar configs de herramientas sin pedirlo.
+- Release: push de tag `vX.Y.Z` (debe coincidir con `version` de `package.json`) → `.github/workflows/release.yml` construye con `bun run build` en Linux y Windows y adjunta los binarios al release.
 
 ## Estructura
 
@@ -76,4 +77,4 @@ Requiere red en runtime. No hay variables de entorno ni secretos que configurar.
 
 ## Pendiente
 
-Nada bloqueante: el binario se genera con `bun run build` solo si pasan los tests. Sin CI.
+Nada bloqueante: el binario se genera con `bun run build` solo si pasan los tests y se publica al empujar un tag `vX.Y.Z`.
